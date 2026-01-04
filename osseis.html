@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Os Seis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    min-height: 100vh;
+    font-size: 18px;
+}
+
+/* grid */
+#container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 50px;
+}
+
+/* caixa */
+.caixa {
+    border: 1.5px solid #d4af37;
+    padding: 24px;
+    min-height: 300px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.caixa.ok::after {
+    content: "✅";
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 22px;
+}
+
+/* texto */
+.enigma {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* inputs */
+input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #d4af37;
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    padding: 10px;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 12px;
+    background: transparent;
+    border: 1.5px solid #d4af37;
+    color: #d4af37;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 3px;
+    padding: 8px 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d4af37;
+    color: black;
+}
+
+/* mensagem */
+.mensagem {
+    font-size: 14px;
+    height: 16px;
+    margin-top: 8px;
+}
+
+/* cronômetro */
+#tempo {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    letter-spacing: 6px;
+}
+
+/* botão voltar */
+#voltar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+#voltar a {
+    text-decoration: none;
+    border: 1.5px solid #d4af37;
+    color: #d4af37;
+    padding: 10px 26px;
+    letter-spacing: 4px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#voltar a:hover {
+    background: #d4af37;
+    color: black;
+}
+
+/* imagem final */
+#imagem {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+#imagem img {
+    width: 100%;
+    max-width: 1200px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 70px rgba(212,175,55,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+<div class="caixa" data-senha="milênio">
+<div class="enigma">
+Sou o resíduo do que é doce e amado, mas se você mudar minha origem, viro um milhar.
+Em latim, sou o tempo que leva para um império cair.
+</div>
+<div>
+<input placeholder="Senha">
+<button onclick="verificar(this)">Confirmar</button>
+<div class="mensagem"></div>
+</div>
+</div>
+
+<div class="caixa" data-senha="rivalidade">
+<div class="enigma">
+Existo apenas quando há dois buscando o mesmo trono.
+Sou o motor do progresso e a sombra do inimigo.
+</div>
+<div>
+<input placeholder="Senha">
+<button onclick="verificar(this)">Confirmar</button>
+<div class="mensagem"></div>
+</div>
+</div>
+
+<div class="caixa" data-senha="misericórdia">
+<div class="enigma">
+Não sou perdão, mas sou o que o precede.
+Sou o peso que o juiz retira da balança.
+</div>
+<div>
+<input placeholder="Senha">
+<button onclick="verificar(this)">Confirmar</button>
+<div class="mensagem"></div>
+</div>
+</div>
+
+<div class="caixa" data-senha="loureiro">
+<div class="enigma">
+Nasci em uma árvore, mas morri na cabeça de um herói.
+Na comida, mudo o sabor do banquete.
+</div>
+<div>
+<input placeholder="Senha">
+<button onclick="verificar(this)">Confirmar</button>
+<div class="mensagem"></div>
+</div>
+</div>
+
+<div class="caixa" data-senha="graça">
+<div class="enigma">
+Não se compra, nem se conquista.
+Sou o favor dado a quem não pediu.
+</div>
+<div>
+<input placeholder="Senha">
+<button onclick="verificar(this)">Confirmar</button>
+<div class="mensagem"></div>
+</div>
+</div>
+
+<div class="caixa" data-senha="y-u-ã-a-u-l">
+<div class="enigma">
+Seis pilares sustentam este segredo,
+mas a verdade está na posição que ocupam.
+</div>
+<div>
+<input placeholder="Senha">
+<button onclick="verificar(this)">Confirmar</button>
+<div class="mensagem"></div>
+</div>
+</div>
+
+</div>
+
+<div id="tempo">
+TEMPO RESTANTE: <span id="contador"></span>
+</div>
+
+<div id="voltar">
+    <a href="index.html">VOLTAR</a>
+</div>
+
+<div id="imagem">
+<img src="FOTO.jpeg">
+</div>
+
+<script>
+let corretas = 0;
+const destino = new Date("2026-01-07T22:12:00");
+
+function verificar(botao) {
+    const caixa = botao.closest(".caixa");
+    if (caixa.classList.contains("ok")) return;
+
+    const input = caixa.querySelector("input");
+    const msg = caixa.querySelector(".mensagem");
+
+    if (input.value.toLowerCase().trim() === caixa.dataset.senha) {
+        caixa.classList.add("ok");
+        msg.innerText = "✔ correto";
+        input.disabled = true;
+        botao.disabled = true;
+        corretas++;
+    } else {
+        msg.innerText = "❌ incorreto";
+    }
+
+    if (corretas === 6) {
+        document.getElementById("container").style.display = "none";
+        document.getElementById("tempo").style.display = "none";
+        document.getElementById("voltar").style.display = "none";
+        document.getElementById("imagem").style.display = "flex";
+    }
+}
+
+/* cronômetro */
+const timer = setInterval(() => {
+    const agora = new Date();
+    const diff = destino - agora;
+
+    if (diff <= 0) {
+        clearInterval(timer);
+
+        document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:black;
+            color:#d4af37;
+            font-family:'Cinzel', serif;
+            font-size:30px;
+            letter-spacing:7px;
+            opacity:0;
+            animation:surgir 4s forwards;
+            text-align:center;
+        ">
+            De alguém que sabe esperar o momento certo
+        </div>
+        <style>
+            @keyframes surgir {
+                from { opacity:0; transform: translateY(25px); }
+                to { opacity:1; transform: translateY(0); }
+            }
+        </style>`;
+        return;
+    }
+
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diff / (1000 * 60)) % 60);
+    const segundos = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("contador").innerText =
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}, 1000);
+</script>
+
+</body>
+</html>

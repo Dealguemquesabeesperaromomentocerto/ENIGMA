@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Início</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+}
+
+video {
+    width: 70%;
+    max-width: 900px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 40px rgba(212,175,55,0.4);
+}
+
+button {
+    margin-top: 30px;
+    padding: 14px 60px;
+    background: transparent;
+    border: 1.5px solid #d4af37;
+    color: #d4af37;
+    font-size: 16px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #d4af37;
+    color: black;
+    box-shadow: 0 0 25px rgba(212,175,55,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- COLOQUE SEU VÍDEO AQUI -->
+<video controls>
+    <source src="VIDEO.mp4" type="video/mp4">
+</video>
+
+<button onclick="location.href='osseis.html'">
+PROSSEGUIR
+</button>
+
+</body>
+</html>
